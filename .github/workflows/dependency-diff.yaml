@@ -17,3 +17,6 @@ jobs:
           fetch-depth: 0
       - name: Create Diff
         uses: e18e/action-dependency-diff@v1
+        with:
+          # Lot of noise in comment from dev dependencies inter-dependencies
+          duplicate-threshold: 3
