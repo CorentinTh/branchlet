@@ -54,7 +54,7 @@ parse(
   'Your score is {{ score, [0-50]:bad, [51-75]:good, [76-100]:excellent }}!',
   { score: 85 }
 );
-// → "Your score is good!"
+// → "Your score is excellent!"
 ```
 
 ## Core Concepts
