@@ -26,6 +26,7 @@
     "string",
     "template"
   ],
+  "sideEffects": false,
   "exports": {
     ".": "./dist/index.js",
     "./matchers": "./dist/matchers/index.js",
