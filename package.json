@@ -1,0 +1,36 @@
+{
+  "name": "@branchlet/root",
+  "version": "0.0.0",
+  "description": "Branchlet root package.",
+  "author": "Corentin Thomasset <corentinth@proton.me> (https://corentin.tech)",
+  "license": "MIT",
+  "packageManager": "pnpm@10.17.1",
+  "keywords": [
+    "i18n",
+    "internationalization",
+    "localization",
+    "l10n",
+    "translation",
+    "pluralization",
+    "interpolation",
+    "conditional",
+    "text",
+    "string",
+    "template"
+  ],
+  "scripts": {
+    "changeset": "changeset",
+    "changeset:version": "pnpm changeset version && pnpm install --no-frozen-lockfile",
+    "changeset:publish": "pnpm changeset publish",
+    "test": "TZ=UTC vitest run",
+    "test:watch": "TZ=UTC vitest watch"
+  },
+  "dependencies": {
+    "@changesets/changelog-github": "^0.5.1",
+    "@changesets/cli": "^2.29.7"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "catalog:",
+    "vitest": "catalog:"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "name": "@branchlet/core",
+  "type": "module",
+  "version": "0.0.0",
+  "description": "Branchlet core package.",
+  "author": "Corentin Thomasset <corentinth@proton.me> (https://corentin.tech)",
+  "license": "MIT",
+  "homepage": "https://github.com/CorentinTh/branchlet/tree/main/packages/core",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CorentinTh/branchlet"
+  },
+  "bugs": {
+    "url": "https://github.com/CorentinTh/branchlet/issues"
+  },
+  "keywords": [
+    "i18n",
+    "internationalization",
+    "localization",
+    "l10n",
+    "translation",
+    "pluralization",
+    "interpolation",
+    "conditional",
+    "text",
+    "string",
+    "template"
+  ],
+  "exports": {
+    ".": "./dist/index.js",
+    "./matchers": "./dist/matchers/index.js",
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint": "eslint .",
+    "lint:fix": "eslint --fix .",
+    "test": "vitest run",
+    "test:watch": "vitest watch",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "pnpm run build"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@antfu/eslint-config": "catalog:",
+    "@vitest/coverage-v8": "catalog:",
+    "eslint": "catalog:",
+    "tsdown": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}
