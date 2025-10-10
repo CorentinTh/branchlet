@@ -44,4 +44,4 @@ jobs:
           commit: "chore(release): update versions"
           title: "chore(release): update versions"
         env:
-          GITHUB_TOKEN: ${{ secrets.CHANGESET_GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
