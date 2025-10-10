@@ -1,6 +1,17 @@
-# Branchlet - Smart conditional text interpolation for humans
+<p align="center">
+<picture>
+    <source srcset="./.github/icon-dark.svg" media="(prefers-color-scheme: light)">
+    <source srcset="./.github/icon-light.svg" media="(prefers-color-scheme: dark)">
+    <img src="./.github/icon-dark.svg" alt="Header banner">
+</picture>
+</p>
 
-Branchlet provides an elegant, extensible syntax for handling pluralization, ranges, and any conditional text logic in your i18n strings.
+<h1 align="center">
+Branchlet - A tiny, extensible i18n string processor
+</h1>
+<p align="center">
+Branchlet provides an elegant, extensible syntax for handling pluralization, ranges, and any conditional text logic in i18n strings.
+</p>
 
 ## Features
 
