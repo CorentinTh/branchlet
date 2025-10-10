@@ -259,14 +259,18 @@ type Matcher = (args: {
 - `false` - Condition doesn't match (but is recognized)
 - `null` - Condition not recognized (try next matcher)
 
-## License
-
-MIT © [Corentin Thomasset](https://corentin.tech)
-
 ## Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.
 
----
+## Credits
 
-**Made with ❤️ for developers who value simplicity and elegance**
+This project is crafted with ❤️ by [Corentin Thomasset](https://corentin.tech).
+If you find this project helpful, please consider [supporting my work](https://buymeacoffee.com/cthmsst).
+
+Header logo uses [Braces](https://lucide.dev/icons/braces) and [Sprout](https://lucide.dev/icons/sprout) icons from the [Lucide](https://lucide.dev) icon collection.
+
+## License
+
+This project is under the [MIT license](LICENSE)
+© [Corentin Thomasset](https://corentin.tech).
