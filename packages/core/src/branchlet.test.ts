@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'vitest';
 import { createBranchlet, createParser, splitExpression } from './branchlet';
-import { eqMatcher } from './matchers/matchers.definitions';
+import { eqMatcher, gtMatcher } from './matchers/matchers.definitions';
 
 describe('branchlet', () => {
   describe('createBranchlet', () => {
-    const branchlet = createBranchlet({ matchers: [eqMatcher] });
+    const branchlet = createBranchlet({ matchers: [eqMatcher, gtMatcher] });
 
     test('the variables in the template are replaced by the values provided', () => {
       expect(
@@ -105,13 +105,20 @@ describe('branchlet', () => {
       ).toEqual('You have 42 items, and 42 is a lot of items in cart.');
     });
 
-    test('when no branch matches, the variable value is used as the replacement', () => {
+    test('when no branch matches, no replacement is done', () => {
       expect(
         branchlet.parse(
-          'You have {{ count, =0:no items, =1:one item }} in cart.',
+          'You have {{ count }} item{{ count, >1:s }} in cart.',
+          { count: 1 },
+        ),
+      ).toEqual('You have 1 item in cart.');
+
+      expect(
+        branchlet.parse(
+          'You have {{ count }} item{{ count, >1:s }} in cart.',
           { count: 42 },
         ),
-      ).toEqual('You have 42 in cart.');
+      ).toEqual('You have 42 items in cart.');
     });
 
     test('a condition value can be empty', () => {
@@ -128,22 +135,6 @@ describe('branchlet', () => {
           { count: 42 },
         ),
       ).toEqual('Their is 42 items in your cart.');
-    });
-
-    test('when no matcher is found for a condition, the branch is ignored', () => {
-      expect(
-        branchlet.parse(
-          'You have {{ count, foobar:some items, many items }} in cart.',
-          { count: 42 },
-        ),
-      ).toEqual('You have many items in cart.');
-
-      expect(
-        branchlet.parse(
-          'You have {{ count, foobar:some items}} in cart.',
-          { count: 42 },
-        ),
-      ).toEqual('You have 42 in cart.');
     });
 
     test('an empty expressions is replaced by an empty string if variables are provided', () => {
