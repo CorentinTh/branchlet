@@ -73,6 +73,11 @@ function createExpressionParser({ evaluator }: { evaluator: Matcher }) {
       }
     }
 
+    // If there are branches but none matched, return an empty string
+    if (branches.length > 0) {
+      return '';
+    }
+
     return String(value);
   };
 }
