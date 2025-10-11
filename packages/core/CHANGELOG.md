@@ -1,5 +1,21 @@
 # @branchlet/core
 
+## 1.0.0
+
+### Major Changes
+
+- [#10](https://github.com/CorentinTh/branchlet/pull/10) [`8dea0b0`](https://github.com/CorentinTh/branchlet/commit/8dea0b0d0349317da534277c51abd76b7f76a29e) Thanks [@CorentinTh](https://github.com/CorentinTh)! - No longer fallback to variable if no branch matches
+
+  ```typescript
+  // Before
+  branchlet.parse("{{ count, >1:s }}", { count: 1 });
+  // → "1"
+
+  // After
+  branchlet.parse("{{ count, >1:s }}", { count: 1 });
+  // → ""
+  ```
+
 ## 0.0.2
 
 ### Patch Changes
