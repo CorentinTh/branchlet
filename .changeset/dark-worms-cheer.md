@@ -2,7 +2,7 @@
 "@branchlet/core": major
 ---
 
-No longer fallback to variable is no branch match
+No longer fallback to variable if no branch matches
 ```typescript
 // Before
 branchlet.parse(
