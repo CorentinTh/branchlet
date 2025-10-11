@@ -114,6 +114,22 @@ describe('branchlet', () => {
       ).toEqual('You have 42 in cart.');
     });
 
+    test('a condition value can be empty', () => {
+      expect(
+        branchlet.parse(
+          'Their is {{ count }} item{{ count, =1:, s }} in your cart.',
+          { count: 1 },
+        ),
+      ).toEqual('Their is 1 item in your cart.');
+
+      expect(
+        branchlet.parse(
+          'Their is {{ count }} item{{ count, =1:, s }} in your cart.',
+          { count: 42 },
+        ),
+      ).toEqual('Their is 42 items in your cart.');
+    });
+
     test('when no matcher is found for a condition, the branch is ignored', () => {
       expect(
         branchlet.parse(
